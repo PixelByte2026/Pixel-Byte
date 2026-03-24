@@ -118,8 +118,9 @@ h2.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,4.5r
 #portfolio{background:var(--bg)}
 .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem}
 .pf-item{position:relative;overflow:hidden;border-radius:4px;border:1px solid var(--border);aspect-ratio:4/3;background:var(--surface)}
-.pf-item:first-child{grid-column:span 2}
+.pf-item-large{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .pf-visual{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform 0.5s}
+.pf-visual-large{height:100%}
 .pf-visual img{
   width:100%;
   height:100%;
@@ -214,11 +215,51 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 4r
   .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
   section{padding:4rem 1.5rem}
   .services-grid,.process-grid,.portfolio-grid,.pricing-grid,.why-grid,.contact-grid{grid-template-columns:1fr}
-  .pf-item:first-child{grid-column:span 1}
   .pc.feat{transform:none}
   footer{flex-direction:column;gap:1.2rem;text-align:center;padding:2rem 1.5rem}
   .f-links{flex-wrap:wrap;justify-content:center}
   .form-row{grid-template-columns:1fr}
+
+  /* Portfolio mobile fix */
+  .portfolio-grid{gap:0.9rem}
+  .pf-item{
+    aspect-ratio: unset !important;
+    height: 200px;
+    min-height: 200px;
+  }
+  .pf-item:first-child, .pf-item-large{
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+    height: 220px;
+    min-height: 220px;
+    aspect-ratio: unset !important;
+  }
+  .pf-visual{
+    width: 100% !important;
+    height: 100% !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+  .pf-overlay{
+    opacity: 1 !important;
+    background: linear-gradient(transparent 0%, rgba(10,10,8,0.95) 55%) !important;
+    justify-content: flex-end;
+    padding: 0.9rem 1rem;
+    text-align: left;
+    align-items: flex-start;
+    pointer-events: none;
+  }
+  .pf-cat{margin-bottom:0.15rem;font-size:0.62rem}
+  .pf-name{font-size:1rem;margin-bottom:0;line-height:1.2}
+  .pf-desc{display:none}
+  .pf-overlay a{display:none}
+  .pf-item .pf-mobile-link{
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: block;
+    cursor: pointer;
+  }
 }
 </style>
 </head>
@@ -392,8 +433,8 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 4r
   <p class="sec-sub">Ogni progetto racconta una storia diversa. Ecco alcuni dei lavori più recenti.</p>
 
   <div class="portfolio-grid">
-    <div class="pf-item" style="grid-column:span 2;grid-row:span 2;aspect-ratio:auto">
-      <div class="pf-visual" style="background-image:linear-gradient(rgba(26,10,10,0.55),transparent 60%),url('immagini/1.jpg');background-size:cover;background-position:center;height:100%">
+    <div class="pf-item pf-item-large">
+      <div class="pf-visual pf-visual-large" style="background-image:linear-gradient(rgba(26,10,10,0.55),transparent 60%),url('immagini/1.jpg');background-size:cover;background-position:center;height:100%">
         <div style="text-align:center">
           <!--<div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:2.8rem;color:#f472b6">TuttoNostro</div>-->
           <div style="font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:0.3rem">Progetto Universitario</div>
@@ -645,6 +686,26 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 4r
 </footer>
 
 <script>
+  // Mobile portfolio tap-to-open
+  function isMobile() { return window.innerWidth <= 900; }
+  function addMobileTapLinks() {
+    if (!isMobile()) return;
+    document.querySelectorAll('.pf-item').forEach(item => {
+      // avoid duplicates
+      if (item.querySelector('.pf-mobile-link')) return;
+      const anchor = item.querySelector('.pf-overlay a[href]');
+      if (!anchor) return;
+      const link = document.createElement('a');
+      link.href = anchor.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.className = 'pf-mobile-link';
+      item.appendChild(link);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', addMobileTapLinks);
+  window.addEventListener('resize', addMobileTapLinks);
+
   // Nav shrink on scroll
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').style.padding =
