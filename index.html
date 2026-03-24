@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel & Byte Studio — Web Design per PMI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a08;
+  --bg2: #111110;
+  --surface: #1a1a17;
+  --accent: #c8f04a;
+  --accent2: #ff6b35;
+  --text: #f0ede6;
+  --muted: #7a7a6e;
+  --border: #2a2a25;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4rem;background:rgba(10,10,8,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:padding 0.3s}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.05em;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:0.82rem;letter-spacing:0.1em;text-decoration:none;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:var(--accent);color:var(--bg);padding:0.6rem 1.4rem;border-radius:2px;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-decoration:none;text-transform:uppercase;transition:background 0.3s}
+.nav-cta:hover{background:#d4f55a}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 4rem 4rem;position:relative;overflow:hidden;gap:3rem}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(200,240,74,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,240,74,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(200,240,74,0.1);border:1px solid rgba(200,240,74,0.3);color:var(--accent);padding:0.35rem 1rem;border-radius:20px;font-size:0.73rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:2rem}
+.badge-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+h1.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,7vw,7.5rem);line-height:0.92;letter-spacing:0.02em;margin-bottom:1.5rem}
+h1.hero-title .accent{color:var(--accent)}
+h1.hero-title .italic{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(3rem,6vw,6.5rem);color:var(--muted)}
+.hero-desc{color:var(--muted);font-size:1rem;max-width:450px;margin-bottom:2.5rem;line-height:1.8}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:var(--bg);padding:0.9rem 2rem;border-radius:2px;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-decoration:none;text-transform:uppercase;transition:all 0.3s;display:inline-block}
+.btn-primary:hover{background:#d4f55a;transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,240,74,0.25)}
+.btn-ghost{border:1px solid var(--border);color:var(--text);padding:0.9rem 2rem;border-radius:2px;font-size:0.82rem;letter-spacing:0.08em;text-decoration:none;text-transform:uppercase;transition:all 0.3s;display:inline-block}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-visual{position:relative;z-index:1;display:flex;justify-content:center;align-items:center}
+.browser{width:100%;max-width:500px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.5);transform:perspective(1000px) rotateY(-6deg) rotateX(2deg);transition:transform 0.5s}
+.browser:hover{transform:perspective(1000px) rotateY(-1deg) rotateX(0deg)}
+.browser-bar{background:var(--bg2);padding:0.75rem 1rem;display:flex;align-items:center;gap:0.75rem;border-bottom:1px solid var(--border)}
+.dots{display:flex;gap:5px}
+.dots span{width:10px;height:10px;border-radius:50%}
+.dots span:nth-child(1){background:#ff5f57}
+.dots span:nth-child(2){background:#febc2e}
+.dots span:nth-child(3){background:#28c840}
+.url-bar{flex:1;background:var(--bg);border-radius:3px;padding:0.28rem 0.7rem;font-size:0.68rem;color:var(--muted)}
+.browser-body{padding:1.2rem}
+.b-header{background:linear-gradient(135deg,var(--accent2),var(--accent));height:72px;border-radius:4px;margin-bottom:0.9rem;display:flex;align-items:center;padding:0 1.2rem}
+.b-logo{width:56px;height:10px;background:white;border-radius:2px;opacity:0.9}
+.b-nav{display:flex;gap:7px;margin-left:auto}
+.b-nav span{width:28px;height:7px;background:white;border-radius:2px;opacity:0.55}
+.b-hero-area{height:110px;border-radius:4px;margin-bottom:0.9rem;background:linear-gradient(135deg,#1a1a17,#2a2a25);display:flex;flex-direction:column;justify-content:center;padding:1rem 1.1rem;border:1px solid var(--border)}
+.b-t1{height:14px;width:68%;background:var(--text);border-radius:2px;margin-bottom:7px;opacity:0.88}
+.b-t2{height:14px;width:48%;background:var(--accent);border-radius:2px;margin-bottom:10px}
+.b-btn{height:9px;width:72px;background:var(--accent);border-radius:2px}
+.b-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.b-card{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:9px;animation:cardpulse 3s infinite}
+.b-card:nth-child(2){animation-delay:0.7s}
+.b-card:nth-child(3){animation-delay:1.4s}
+@keyframes cardpulse{0%,100%{border-color:var(--border)}50%{border-color:rgba(200,240,74,0.25)}}
+.b-ci{width:18px;height:18px;border-radius:3px;background:var(--accent);margin-bottom:5px;opacity:0.7}
+.b-cl{height:5px;background:var(--border);border-radius:2px;margin-bottom:3px}
+.b-cl.s{width:55%}
+
+/* STATS */
+.stats{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stat{padding:2rem 1.5rem;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--accent);line-height:1}
+.stat-l{color:var(--muted);font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;margin-top:0.4rem;line-height:1.4}
+
+/* SECTIONS */
+section{padding:6rem 4rem}
+.tag{display:inline-block;color:var(--accent);font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.8rem}
+h2.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1;margin-bottom:1.2rem}
+.sec-sub{color:var(--muted);max-width:560px;font-size:0.95rem;line-height:1.8}
+
+/* SERVICES */
+#servizi{background:var(--bg)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:3.5rem;background:var(--border);border:1px solid var(--border)}
+.svc{background:var(--bg);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background 0.3s}
+.svc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.svc:hover{background:var(--bg2)}
+.svc:hover::before{transform:scaleX(1)}
+.svc-num{position:absolute;top:1.5rem;right:1.5rem;font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:rgba(255,255,255,0.04);line-height:1;pointer-events:none}
+.svc-icon{width:48px;height:48px;border-radius:4px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.3rem;transition:border-color 0.3s,background 0.3s}
+.svc:hover .svc-icon{border-color:var(--accent);background:rgba(200,240,74,0.1)}
+.svc-title{font-family:'DM Serif Display',serif;font-size:1.4rem;margin-bottom:0.8rem}
+.svc-desc{color:var(--muted);font-size:0.87rem;line-height:1.8;margin-bottom:1.2rem}
+.svc-list{list-style:none}
+.svc-list li{color:var(--muted);font-size:0.8rem;padding:0.35rem 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem}
+.svc-list li:last-child{border-bottom:none}
+.svc-list li::before{content:'→';color:var(--accent);flex-shrink:0}
+
+/* PROCESS */
+#processo{background:var(--bg2)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3.5rem}
+.step{text-align:center;padding:2rem 1.2rem;background:var(--bg);border:1px solid var(--border);border-radius:4px;transition:border-color 0.3s,transform 0.3s}
+.step:hover{border-color:rgba(200,240,74,0.4);transform:translateY(-4px)}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--accent);line-height:1;margin-bottom:0.8rem}
+.step-title{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:0.6rem}
+.step-desc{color:var(--muted);font-size:0.83rem;line-height:1.7}
+
+/* PORTFOLIO */
+#portfolio{background:var(--bg)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem}
+.pf-item{position:relative;overflow:hidden;border-radius:4px;border:1px solid var(--border);aspect-ratio:4/3;background:var(--surface)}
+.pf-item:first-child{grid-column:span 2}
+.pf-visual{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform 0.5s}
+.pf-visual img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.pf-item:hover .pf-visual{transform:scale(1.05)}
+.p1{background:linear-gradient(135deg,#1a2a3a,#0d1f2d)}
+.p2{background:linear-gradient(135deg,#2d1a0e,#1a0e05)}
+.p3{background:linear-gradient(135deg,#1a1a2e,#16213e)}
+.p4{background:linear-gradient(135deg,#0f2a1f,#0a1f15)}
+.p5{background:linear-gradient(135deg,#2a1a1a,#1a0f0f)}
+.p6{background:linear-gradient(135deg,#0d0d1a,#1a0d2e)}
+.pf-logo{font-family:'Bebas Neue',sans-serif;letter-spacing:0.12em;text-align:center}
+.pf-sub{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;opacity:0.5;margin-top:0.3rem;text-align:center}
+.pf-overlay{position:absolute;inset:0;background:rgba(10,10,8,0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 0.4s;padding:1.5rem;text-align:center}
+.pf-item:hover .pf-overlay{opacity:1}
+.pf-cat{color:var(--accent);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.4rem}
+.pf-name{font-family:'DM Serif Display',serif;font-size:1.4rem;margin-bottom:0.4rem}
+.pf-desc{color:var(--muted);font-size:0.8rem;line-height:1.6}
+
+/* PRICING */
+#prezzi{background:var(--bg2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;align-items:start}
+.pc{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:2.2rem;position:relative;transition:transform 0.3s,box-shadow 0.3s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.3)}
+.pc.feat{background:var(--surface);border-color:var(--accent);transform:scale(1.02)}
+.pc.feat:hover{transform:scale(1.02) translateY(-4px)}
+.pc-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--bg);padding:0.22rem 0.9rem;border-radius:20px;font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}
+.pc-name{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:0.05em;margin-bottom:0.4rem}
+.pc-desc{color:var(--muted);font-size:0.83rem;margin-bottom:1.8rem;line-height:1.6}
+.pc-price{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;line-height:1;color:var(--accent)}
+.pc-price span{font-size:1.4rem}
+.pc-from{color:var(--muted);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.8rem}
+.pc-feats{list-style:none;margin-bottom:2rem}
+.pc-feats li{padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;color:var(--muted);display:flex;align-items:center;gap:0.55rem}
+.pc-feats li:last-child{border-bottom:none}
+.ok{color:var(--accent);font-weight:bold}
+.no{opacity:0.35}
+.pc-btn{width:100%;padding:0.9rem;text-align:center;border:1px solid var(--border);border-radius:2px;color:var(--text);font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;display:block;transition:all 0.3s}
+.pc-btn:hover{border-color:var(--accent);color:var(--accent)}
+.pc.feat .pc-btn{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.pc.feat .pc-btn:hover{background:#d4f55a}
+
+/* WHY US */
+#perche{background:var(--bg)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:3.5rem;background:var(--border);border:1px solid var(--border)}
+.why-card{background:var(--bg);padding:2.5rem;transition:background 0.3s}
+.why-card:hover{background:var(--bg2)}
+.why-icon{font-size:2rem;margin-bottom:1rem}
+.why-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:0.6rem}
+.why-desc{color:var(--muted);font-size:0.88rem;line-height:1.8}
+
+/* CONTACT */
+#contatti{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;margin-top:3.5rem;align-items:start}
+.contact-info h3{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:1rem}
+.contact-info p{color:var(--muted);line-height:1.8;margin-bottom:2rem;font-size:0.93rem}
+.contact-list{list-style:none}
+.contact-list li{display:flex;align-items:center;gap:1rem;padding:0.9rem 0;border-bottom:1px solid var(--border);color:var(--muted);font-size:0.88rem}
+.contact-list li:last-child{border-bottom:none}
+.ci{width:36px;height:36px;border-radius:4px;background:rgba(200,240,74,0.08);border:1px solid rgba(200,240,74,0.2);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0}
+.contact-form{display:flex;flex-direction:column;gap:0.9rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
+.fg{display:flex;flex-direction:column;gap:0.35rem}
+.fg label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.fg input,.fg select,.fg textarea{background:var(--bg);border:1px solid var(--border);border-radius:2px;padding:0.75rem 0.9rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;transition:border-color 0.3s;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg textarea{resize:vertical;min-height:110px}
+.fg select option{background:var(--bg)}
+.btn-send{background:var(--accent);color:var(--bg);padding:0.9rem 2rem;border:none;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;align-self:flex-start}
+.btn-send:hover{background:#d4f55a;transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:center}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem}
+.f-logo span{color:var(--accent)}
+.f-text{color:var(--muted);font-size:0.78rem}
+.f-links{display:flex;gap:1.8rem}
+.f-links a{color:var(--muted);font-size:0.78rem;text-decoration:none;transition:color 0.3s}
+.f-links a:hover{color:var(--accent)}
+
+/* MOBILE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  #hero{grid-template-columns:1fr;padding:5.5rem 1.5rem 3rem;gap:2rem}
+  .hero-visual{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-right:none;border-bottom:1px solid var(--border);padding:1.4rem 1rem}
+  .stat:nth-child(2n){border-left:1px solid var(--border)}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+  section{padding:4rem 1.5rem}
+  .services-grid,.process-grid,.portfolio-grid,.pricing-grid,.why-grid,.contact-grid{grid-template-columns:1fr}
+  .pf-item:first-child{grid-column:span 1}
+  .pc.feat{transform:none}
+  footer{flex-direction:column;gap:1.2rem;text-align:center;padding:2rem 1.5rem}
+  .f-links{flex-wrap:wrap;justify-content:center}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Pixel<span>&</span>Byte</a>
+  <ul class="nav-links">
+    <li><a href="#servizi">Servizi</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#prezzi">Prezzi</a></li>
+    <li><a href="#perche">Chi siamo</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <a href="#contatti" class="nav-cta">Preventivo gratuito</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Web Design per PMI · Pixel &amp; Byte Studio
+    </div>
+    <h1 class="hero-title">
+      IL TUO SITO<br>
+      <span class="accent">CHE VENDE.</span><br>
+      <span class="italic">Davvero.</span>
+    </h1>
+    <p class="hero-desc">
+      Trasformiamo siti obsoleti in strumenti di business. Restyling, rimodernazione o siti da zero — costruiamo la tua presenza online che converte visitatori in clienti.
+    </p>
+    <div class="hero-actions">
+      <a href="#contatti" class="btn-primary">Richiedi preventivo gratuito</a>
+      <a href="#portfolio" class="btn-ghost">Vedi i lavori →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="browser">
+      <div class="browser-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url-bar">tuosito.it — Nuovo design</div>
+      </div>
+      <div class="browser-body">
+        <div class="b-header">
+          <div class="b-logo"></div>
+          <div class="b-nav"><span></span><span></span><span></span></div>
+        </div>
+        <div class="b-hero-area">
+          <div class="b-t1"></div>
+          <div class="b-t2"></div>
+          <div class="b-btn"></div>
+        </div>
+        <div class="b-cards">
+          <div class="b-card"><div class="b-ci"></div><div class="b-cl"></div><div class="b-cl s"></div></div>
+          <div class="b-card"><div class="b-ci" style="background:var(--accent2)"></div><div class="b-cl"></div><div class="b-cl s"></div></div>
+          <div class="b-card"><div class="b-ci" style="background:#a855f7"></div><div class="b-cl"></div><div class="b-cl s"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-n">100%</div>
+    <div class="stat-l">Codice scritto a mano, zero template</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">5⭐</div>
+    <div class="stat-l">Qualità universitaria applicata al business</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">14gg</div>
+    <div class="stat-l">Tempo medio di consegna</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">50%</div>
+    <div class="stat-l">Prezzi sotto la media di mercato</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servizi">
+  <div class="tag">— Cosa facciamo</div>
+  <h2 class="sec-title">I NOSTRI<br>SERVIZI</h2>
+  <p class="sec-sub">Dal restyling di un sito esistente alla costruzione da zero di una presenza digitale professionale. Ogni progetto è unico, ogni soluzione è su misura.</p>
+
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">🔄</div>
+      <h3 class="svc-title">Restyling Completo</h3>
+      <p class="svc-desc">Il tuo sito c'è già, ma è vecchio, lento o brutto? Lo trasformiamo mantenendo la struttura e aggiornando completamente design e performance.</p>
+      <ul class="svc-list">
+        <li>Nuovo design moderno e professionale</li>
+        <li>Ottimizzazione velocità e performance</li>
+        <li>Adattamento mobile (responsive)</li>
+        <li>Aggiornamento SEO on-page</li>
+        <li>Migrazione contenuti esistenti</li>
+      </ul>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">⚡</div>
+      <h3 class="svc-title">Rimodernazione Tecnica</h3>
+      <p class="svc-desc">Il design va bene, ma il sito è lento o ha problemi tecnici? Risolviamo tutto senza stravolgere l'identità visiva che hai costruito nel tempo.</p>
+      <ul class="svc-list">
+        <li>Audit tecnico completo</li>
+        <li>Velocizzazione e ottimizzazione</li>
+        <li>Sicurezza e certificati SSL</li>
+        <li>Aggiornamento CMS e plugin</li>
+        <li>Integrazione strumenti marketing</li>
+      </ul>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">✦</div>
+      <h3 class="svc-title">Sito da Zero</h3>
+      <p class="svc-desc">Parti da una pagina bianca. Progettiamo e sviluppiamo il tuo sito con strategia, identità visiva e tecnologia moderna — su misura per la tua azienda.</p>
+      <ul class="svc-list">
+        <li>Strategia e architettura informativa</li>
+        <li>Design UX/UI su misura</li>
+        <li>Sviluppo e configurazione</li>
+        <li>SEO e Google Analytics</li>
+        <li>Formazione e supporto post-lancio</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="processo">
+  <div class="tag">— Come lavoriamo</div>
+  <h2 class="sec-title">IL PROCESSO</h2>
+  <p class="sec-sub">Un metodo chiaro e trasparente. Sai sempre a che punto siamo e cosa succederà dopo.</p>
+
+  <div class="process-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4 class="step-title">Scoperta</h4>
+      <p class="step-desc">Una call gratuita per capire la tua azienda, i tuoi obiettivi e cosa ti serve davvero.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4 class="step-title">Strategia</h4>
+      <p class="step-desc">Definiamo struttura, contenuti e design. Ti presentiamo mockup per l'approvazione.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4 class="step-title">Sviluppo</h4>
+      <p class="step-desc">Costruiamo il sito con le migliori tecnologie. Hai accesso all'anteprima in ogni fase.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4 class="step-title">Lancio</h4>
+      <p class="step-desc">Testiamo tutto, pubblichiamo e ti formiamo per gestire il sito in autonomia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="tag">— Lavori recenti</div>
+  <h2 class="sec-title">PORTFOLIO</h2>
+  <p class="sec-sub">Ogni progetto racconta una storia diversa. Ecco alcuni dei lavori più recenti.</p>
+
+  <div class="portfolio-grid">
+    <div class="pf-item" style="grid-column:span 2;grid-row:span 2;aspect-ratio:auto">
+      <div class="pf-visual" style="background-image:linear-gradient(rgba(26,10,10,0.55),transparent 60%),url('immagini/1.jpg');background-size:cover;background-position:center;height:100%">
+        <div style="text-align:center">
+          <!--<div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:2.8rem;color:#f472b6">TuttoNostro</div>-->
+          <div style="font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:0.3rem">Progetto Universitario</div>
+        </div>
+      </div>
+      <div class="pf-overlay">
+        <div class="pf-cat">Sito Web · Concorso Universitario</div>
+        <div class="pf-name">TuttoNostro</div>
+        <div class="pf-desc">Sito realizzato per un concorso universitario sul gap economico tra uomo e donna.</div>
+        <a href="https://tuttonostro.vercel.app/" target="_blank" rel="noopener" style="margin-top:0.8rem;display:inline-block;color:var(--accent);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(200,240,74,0.35);padding:0.35rem 0.9rem;border-radius:2px">Visita il sito →</a>
+      </div>
+    </div>
+    <div class="pf-item">
+      <div class="pf-visual p6" style="background-image:linear-gradient(rgba(13,13,26,0.6),transparent 60%),url('immagini/2.jpg');background-size:cover;background-position:center">
+        <div style="text-align:center">
+         <!-- <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.18em;color:#a78bfa">MOVIEVERSE</div>-->
+          <div style="font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:0.3rem">App Web</div>
+        </div>
+      </div>
+      <div class="pf-overlay">
+        <div class="pf-cat">App Web · Side Project</div>
+        <div class="pf-name">Movieverse</div>
+        <div class="pf-desc">Cerca film, leggi trame e cast, aggiungi recensioni. Crea la tua collezione e condividila con gli amici.</div>
+        <a href="https://movieofverse.vercel.app/" target="_blank" rel="noopener" style="margin-top:0.8rem;display:inline-block;color:var(--accent);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(200,240,74,0.35);padding:0.35rem 0.9rem;border-radius:2px">Visita il sito →</a>
+      </div>
+    </div>
+    <div class="pf-item">
+      <div class="pf-visual" style="background-image:linear-gradient(rgba(10,15,26,0.55),transparent 60%),url('immagini/3.jpg');background-size:cover;background-position:center">
+        <div style="text-align:center">
+          <!--<div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:0.22em;color:#f5c842">KEYS BAR</div>-->
+          <div class="pf-sub" style="color:#f5c842">Bar · Galatina</div>
+        </div>
+      </div>
+      <div class="pf-overlay">
+        <div class="pf-cat">Sito da Zero · Bar & Locale</div>
+        <div class="pf-name">Keys Bar</div>
+        <div class="pf-desc">Sito vetrina per il bar Keys di Galatina: menu, atmosfera e contatti in un'unica esperienza elegante.</div>
+        <a href="https://keys-bar-galatina.vercel.app/" target="_blank" rel="noopener" style="margin-top:0.8rem;display:inline-block;color:var(--accent);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(200,240,74,0.35);padding:0.35rem 0.9rem;border-radius:2px">Visita il sito →</a>
+      </div>
+    </div>
+    <div class="pf-item">
+      <div class="pf-visual" style="background-image:linear-gradient(rgba(10,15,26,0.55),transparent 60%),url('immagini/4.jpg');background-size:cover;background-position:center">
+      <div style="text-align:center">
+          <!--<div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:1.7rem;color:#e040fb;letter-spacing:0.05em">Golden Night</div>-->
+          <div class="pf-sub" style="color:#e040fb">Nightlife · Bar</div>
+        </div>
+      </div>
+      <div class="pf-overlay">
+        <div class="pf-cat">Sito da Zero · Nightlife</div>
+        <div class="pf-name">Golden Night</div>
+        <div class="pf-desc">Presenza digitale per un locale notturno: eventi, atmosfera e prenotazioni raccontati con stile.</div>
+        <a href="https://golden-nightlife-hub.vercel.app/" target="_blank" rel="noopener" style="margin-top:0.8rem;display:inline-block;color:var(--accent);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(200,240,74,0.35);padding:0.35rem 0.9rem;border-radius:2px">Visita il sito →</a>
+      </div>
+    </div>
+    <div class="pf-item">
+      <div class="pf-visual" style="background-image:linear-gradient(rgba(10,15,26,0.55),transparent 60%),url('immagini/5.jpg');background-size:cover;background-position:center">
+      <div style="text-align:center">
+          <!--<div style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:0.18em;color:#d4a843">CHEZZI</div>-->
+          <div class="pf-sub" style="color:#d4a843">Barbershop</div>
+        </div>
+      </div>
+      <div class="pf-overlay">
+        <div class="pf-cat">Sito da Zero · Parrucchiere</div>
+        <div class="pf-name">Barber Shop Chezzi</div>
+        <div class="pf-desc">Sito per barbershop con presentazione servizi, listino e prenotazione appuntamenti online.</div>
+        <a href="https://barber-shop-chezzi.vercel.app/" target="_blank" rel="noopener" style="margin-top:0.8rem;display:inline-block;color:var(--accent);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(200,240,74,0.35);padding:0.35rem 0.9rem;border-radius:2px">Visita il sito →</a>
+      </div>
+    </div>
+    <div class="pf-item">
+      <div class="pf-visual" style="background-image:linear-gradient(rgba(18,10,0,0.55),transparent 60%),url('immagini/6.jpg');background-size:cover;background-position:center">
+        <div style="text-align:center">
+        <!--<div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:1.5rem;color:#c8956c;letter-spacing:0.04em">Salento Stone</div>-->
+          <div class="pf-sub" style="color:#c8956c">Immobiliare · Salento</div>
+        </div>
+     </div>
+      <div class="pf-overlay">
+        <div class="pf-cat">Sito da Zero · Immobiliare</div>
+        <div class="pf-name">Salento Stone Style</div>
+        <div class="pf-desc">Vetrina immobiliare per vendita di proprietà nel Salento: schede dettagliate, foto e contatti diretti.</div>
+        <a href="https://salento-stone-style.vercel.app/" target="_blank" rel="noopener" style="margin-top:0.8rem;display:inline-block;color:var(--accent);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(200,240,74,0.35);padding:0.35rem 0.9rem;border-radius:2px">Visita il sito →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- PRICING -->
+<!--
+
+<section id="prezzi">
+  <div class="tag">— Investimento</div>
+  <h2 class="sec-title">PACCHETTI</h2>
+  <p class="sec-sub">Prezzi chiari, nessuna sorpresa. Ogni pacchetto include tutto il necessario per partire.</p>
+
+  <div class="pricing-grid">
+    <div class="pc">
+      <div class="pc-name">Starter</div>
+      <div class="pc-desc">Per chi ha bisogno di una presenza online semplice ed efficace</div>
+      <div class="pc-price"><span>€</span>279</div>
+      <div class="pc-from">a partire da</div>
+      <ul class="pc-feats">
+        <li><span class="ok">✓</span> Fino a 5 pagine</li>
+        <li><span class="ok">✓</span> Design responsive</li>
+        <li><span class="ok">✓</span> Modulo di contatto</li>
+        <li><span class="ok">✓</span> SEO base</li>
+        <li><span class="ok">✓</span> Google Analytics</li>
+        <li><span class="no">✗</span> Blog / News</li>
+        <li><span class="no">✗</span> E-commerce</li>
+        <li><span class="ok">✓</span> 30 gg supporto post-lancio</li>
+      </ul>
+      <a href="#contatti" class="pc-btn">Inizia con Starter</a>
+    </div>
+
+    <div class="pc feat">
+      <div class="pc-badge">Più richiesto</div>
+      <div class="pc-name">Business</div>
+      <div class="pc-desc">La soluzione completa per PMI che vogliono crescere online</div>
+      <div class="pc-price"><span>€</span>549</div>
+      <div class="pc-from">a partire da</div>
+      <ul class="pc-feats">
+        <li><span class="ok">✓</span> Fino a 15 pagine</li>
+        <li><span class="ok">✓</span> Design premium su misura</li>
+        <li><span class="ok">✓</span> Blog / sezione news</li>
+        <li><span class="ok">✓</span> SEO avanzato</li>
+        <li><span class="ok">✓</span> Integrazione social</li>
+        <li><span class="ok">✓</span> Google Maps + scheda</li>
+        <li><span class="ok">✓</span> Formazione CMS</li>
+        <li><span class="ok">✓</span> 90 gg supporto dedicato</li>
+      </ul>
+      <a href="#contatti" class="pc-btn">Inizia con Business</a>
+    </div>
+
+    <div class="pc">
+      <div class="pc-name">Enterprise</div>
+      <div class="pc-desc">Per aziende con esigenze avanzate: e-commerce, portali, integrazioni</div>
+      <div class="pc-price"><span>€</span>749</div>
+      <div class="pc-from">a partire da</div>
+      <ul class="pc-feats">
+        <li><span class="ok">✓</span> Pagine illimitate</li>
+        <li><span class="ok">✓</span> E-commerce completo</li>
+        <li><span class="ok">✓</span> Area riservata clienti</li>
+        <li><span class="ok">✓</span> SEO + campagne Google</li>
+        <li><span class="ok">✓</span> CRM e automazioni</li>
+        <li><span class="ok">✓</span> Integrazioni gestionali</li>
+        <li><span class="ok">✓</span> Reportistica mensile</li>
+        <li><span class="ok">✓</span> 12 mesi supporto prioritario</li>
+      </ul>
+      <a href="#contatti" class="pc-btn">Richiedi Enterprise</a>
+    </div>
+  </div>
+</section>
+-->
+<!-- WHY US -->
+<section id="perche">
+  <div class="tag">— Perché noi</div>
+  <h2 class="sec-title">STUDENTI DI<br>INGEGNERIA.<br><span style="font-family:'DM Serif Display',serif;font-style:italic;color:var(--muted);font-size:clamp(2rem,4vw,3.5rem)">Prezzi da studenti.</span></h2>
+  <p class="sec-sub">Due studenti di Ingegneria Informatica con la passione per il web design. Competenza tecnica reale, prezzi accessibili, zero intermediari.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">💻</div>
+      <h4 class="why-title">Codice pulito, non template</h4>
+      <p class="why-desc">Scriviamo ogni riga di codice a mano. Nessun WordPress gonfiato, nessun page builder lento. Il risultato è un sito veloce, sicuro e facile da gestire.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎓</div>
+      <h4 class="why-title">Formazione tecnica solida</h4>
+      <p class="why-desc">Studiamo ingegneria informatica. Quello che impariamo all'università — algoritmi, architettura, UX — lo applichiamo ai vostri siti.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <h4 class="why-title">Prezzi onesti, qualità alta</h4>
+      <p class="why-desc">Non abbiamo i costi fissi di un'agenzia. Possiamo offrire qualità premium a prezzi che una PMI può davvero permettersi senza svenarsi.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <h4 class="why-title">Rapporto diretto, zero burocrazia</h4>
+      <p class="why-desc">Parli direttamente con chi fa il lavoro. Nessun account manager, nessun intermediario. Comunicazione veloce e trasparente dall'inizio alla fine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contatti">
+  <div class="tag">— Parliamo</div>
+  <h2 class="sec-title">INIZIA IL<br>TUO PROGETTO</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Il primo passo è gratuito.</h3>
+      <p>Raccontaci della tua azienda e di cosa hai bisogno. Ti risponderemo entro 24 ore con una valutazione gratuita e senza impegno.</p>
+      <ul class="contact-list">
+        <li><div class="ci">📧</div><span><a href="/cdn-cgi/l/email-protection#e7978e9f828b859e9382d5d7d5d1a7808a868e8bc984888a" style="color:inherit;text-decoration:none"><span class="__cf_email__" data-cfemail="37475e4f525b554e43520507050177505a565e5b1954585a">[email&#160;protected]</span></a></span></li>
+        <li><div class="ci">📞</div><span>+39 3454148477</span></li>
+        <li><div class="ci">📍</div><span>Lavoriamo da remoto · Clienti in tutta Italia</span></li>
+        <li><div class="ci">⏰</div><span>Risposta garantita entro 24h lavorative</span></li>
+      </ul>
+    </div>
+<!--CONTATTACI-->
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="fg">
+          <label>Nome</label>
+          <input type="text" name="nome" placeholder="Mario Rossi" required>
+        </div>
+        <div class="fg">
+          <label>Azienda</label>
+          <input type="text" name="azienda" placeholder="La Tua Azienda srl">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="mario@azienda.it" required>
+        </div>
+        <div class="fg">
+          <label>Telefono</label>
+          <input type="tel" name="telefono" placeholder="+39 320 000 0000">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Di cosa hai bisogno?</label>
+        <select name="servizio" required>
+          <option value="">Seleziona il servizio...</option>
+          <option>Restyling sito esistente</option>
+          <option>Rimodernazione tecnica</option>
+          <option>Sito web da zero</option>
+          <option>E-commerce</option>
+          <option>Non so ancora, voglio una consulenza</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Raccontaci del tuo progetto</label>
+        <textarea name="messaggio" placeholder="Descrivi brevemente la tua azienda, cosa vendi o offri e quali sono i tuoi obiettivi..."></textarea>
+      </div>
+      <button type="submit" class="btn-send" id="submitBtn">Invia richiesta gratuita →</button>
+      <div id="formMsg" style="margin-top:1rem;display:none;font-size:0.88rem;padding:0.75rem 1rem;border-radius:2px;"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Pixel<span>&</span>Byte</div>
+  <div class="f-text">© 2026 Pixel &amp; Byte Studio</div>
+  <div class="f-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Cookie Policy</a>
+    <a href="#contatti">Contatti</a>
+  </div>
+</footer>
+
+<script>
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.padding =
+      window.scrollY > 60 ? '0.8rem 4rem' : '1.2rem 4rem';
+  });
+
+  // Formspree contact form
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('formMsg');
+
+    btn.textContent = 'Invio in corso...';
+    btn.disabled = true;
+    msg.style.display = 'none';
+
+    const formData = new FormData(this);
+
+    try {
+      const res = await fetch('https://formspree.io/f/xvzwevwr', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        msg.textContent = '✓ Messaggio inviato! Ti risponderemo entro 24h.';
+        msg.style.background = 'rgba(200,240,74,0.1)';
+        msg.style.border = '1px solid rgba(200,240,74,0.3)';
+        msg.style.color = 'var(--accent)';
+        msg.style.display = 'block';
+        this.reset();
+        btn.textContent = 'Inviato ✓';
+        btn.style.background = '#6a8a1a';
+      } else {
+        const data = await res.json();
+        throw new Error(data.errors ? data.errors.map(e => e.message).join(', ') : 'Errore');
+      }
+    } catch (err) {
+      msg.textContent = "✗ Errore nell'invio. Scrivi direttamente a pixelandbytestudio@gmail.com";
+      msg.style.background = 'rgba(255,107,53,0.1)';
+      msg.style.border = '1px solid rgba(255,107,53,0.3)';
+      msg.style.color = 'var(--accent2)';
+      msg.style.display = 'block';
+      btn.textContent = 'Invia richiesta gratuita →';
+      btn.disabled = false;
+      btn.style.background = '';
+    }
+  });
+</script>
+</body>
+</html>
